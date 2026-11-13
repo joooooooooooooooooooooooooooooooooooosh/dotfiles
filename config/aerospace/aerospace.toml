@@ -2,24 +2,24 @@ start-at-login = true
 
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # on-focus-changed = ['move-mouse window-lazy-center']
-on-mode-changed = [
-  'exec-and-forget sketchybar --trigger aerospace_mode_change INFO="$(aerospace list-modes --current)"',
-]
+# on-mode-changed = [
+#   'exec-and-forget sketchybar --trigger aerospace_mode_change INFO="$(aerospace list-modes --current)"',
+# ]
 
 # TODO: make a fast workspace element with aerospace IPC and sketchybar mach_helper
 # TODO: can we subscribe to window moves via IPC?
 # Need to generate a sketchybar workspace when a window is sent to a previously empty space
-exec-on-workspace-change = [
-  '/bin/bash',
-  '-c',
-  'sketchybar --trigger aerospace_workspace_change_$AEROSPACE_FOCUSED_WORKSPACE FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE; sketchybar --trigger aerospace_workspace_change_$AEROSPACE_PREV_WORKSPACE FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE; ',
-]
+# exec-on-workspace-change = [
+#   '/bin/bash',
+#   '-c',
+#   'sketchybar --trigger aerospace_workspace_change_$AEROSPACE_FOCUSED_WORKSPACE FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE; sketchybar --trigger aerospace_workspace_change_$AEROSPACE_PREV_WORKSPACE FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE; ',
+# ]
 
 after-startup-command = [
   # https://github.com/FelixKratz/JankyBorders
   # 'exec-and-forget borders active_color=0xffd4be98 inactive_color=0x00494d64 width=4.0 hidpi=off',
   # https://github.com/FelixKratz/SketchyBar
-  'exec-and-forget sketchybar',
+  # 'exec-and-forget sketchybar',
 ]
 
 enable-normalization-flatten-containers = false
@@ -122,7 +122,7 @@ alt-ctrl-g = 'exec-and-forget open https://calendar.google.com'
 alt-s = 'exec-and-forget ~/scripts/scratchpad.sh'
 # alt-shift-s = 'exec-and-forget open -a "System Settings"'
 alt-ctrl-o = 'exec-and-forget ~/scripts/switchmic.sh'
-alt-b = 'exec-and-forget pgrep sketchybar && sketchybar --reload || brew services start sketchybar' # NOTE: `brew services start sketchybar` needed to get screen recording perms
+# alt-b = 'exec-and-forget pgrep sketchybar && sketchybar --reload || brew services start sketchybar' # NOTE: `brew services start sketchybar` needed to get screen recording perms
 alt-shift-c = 'reload-config'
 
 # bluetooth keyboard stopped supporting the function key actions

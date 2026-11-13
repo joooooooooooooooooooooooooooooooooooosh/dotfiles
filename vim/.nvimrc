@@ -1185,6 +1185,15 @@ autocmd CursorHold * silent call CocActionAsync('highlight')
 " }}}
 
 " lightline {{{;
+
+augroup LightlineBackground
+  autocmd!
+  autocmd OptionSet background
+        \ runtime autoload/lightline/colorscheme/gruvbox_material.vim
+        \ | call lightline#colorscheme()
+        \ | call lightline#update()
+augroup END
+
 " autocmd VimEnter * call SetupLightlineColors()
 " function SetupLightlineColors() abort
 "   let l:pallete = lightline#palette()

@@ -31,6 +31,8 @@ matches:
     replace: " "
   - trigger: ";zwsp"
     replace: "​"
+  - trigger: ";zwnj"
+    replace: "‌‌" # NOTE: has two zwnj back to back
   - trigger: ";-"
     replace: —
 

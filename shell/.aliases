@@ -36,6 +36,7 @@ alias t=' tmux a &>/dev/null || tmux'
 alias fd='fd --ignore-file <(echo /System/Volumes)'
 alias gg=' n -c "Git" -c "only"'
 alias cdiff='git diff --no-index --word-diff=color --word-diff-regex=.'
+alias _shift='shift 2>/dev/null'
 
 
 # all aliases are functions in order to work with things like `notify` and `compdef`
@@ -104,11 +105,10 @@ jwt() {
 
 csql() {
     file=$1
-    shift
-    [ -z "$1" ] && 1="$(basename $file | cut -d. -f1)"
+    _shift || echo "Usage: $0 file [table]"
     table=$1
-    shift
-    sqlite3 -cmd ".mode csv" -cmd ".import $file $table" "$@"
+    _shift || table="$(basename "$file" | cut -d. -f1)"
+    sqlite3 -cmd ".mode csv" -cmd ".import '$file' '$table'" "$@"
 }
 
 fileserver() {
@@ -118,6 +118,10 @@ fileserver() {
 
 psgrep() {
     ps wwaux | grep "$@" | grep -v "grep .*$*"
+}
+
+psparent() {
+    ps wwux -p $(ps -o ppid= -p "$1")
 }
 
 watch() {
@@ -614,7 +618,7 @@ _compdef _git-show gw
 
 alias jjls='jj log --no-pager --no-graph'
 alias jfnt='jjgf --bookmark "$(jjls -r "trunk()" -T "bookmarks.first().name()")" && jjnt'
-alias jjrbt='jjrb -s @- -o "trunk()"'
+alias jjrbt='jjrb -s @ -o "trunk()"'
 alias jjgap='jjba && jjgp'
 alias jjgcp='jjgp -c @-'
 
@@ -839,4 +843,24 @@ urldecode() {
 
 ifempty() {
     awk "BEGIN{e=1} {print; e=0} END{if(e) print \"${1}\"}"
+}
+
+export PATH="/opt/homebrew/bin:${PATH}"
+
+export PATH="/Users/jharcombe/.rbenv/shims:${PATH}"
+export RBENV_SHELL=zsh
+command rbenv rehash 2>/dev/null
+rbenv() {
+  local command
+  command="${1:-}"
+  if [ "$#" -gt 0 ]; then
+    shift
+  fi
+
+  case "$command" in
+  rehash|shell)
+    eval "$(rbenv "sh-$command" "$@")";;
+  *)
+    command rbenv "$command" "$@";;
+  esac
 }

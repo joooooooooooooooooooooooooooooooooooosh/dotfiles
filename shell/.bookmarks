@@ -25,3 +25,6 @@ aerospace list-windows --all --format "%{window-title}|%{window-id}|%{workspace}
 
 # get all window information
 aerospace list-windows --all --format "%{window-id}%{window-is-fullscreen}%{window-title}%{window-layout}%{window-parent-container-layout}%{workspace}%{workspace-is-focused}%{workspace-is-visible}%{workspace-root-container-layout}%{monitor-id}%{monitor-appkit-nsscreen-screens-id}%{monitor-name}%{monitor-is-main}%{app-bundle-id}%{app-name}%{app-pid}%{app-exec-path}%{app-bundle-path}" --json | nipe json
+
+# send commands to nvim
+find "$(getconf DARWIN_USER_TEMP_DIR)nvim.$USER" -type s | while read -r s; do nvim --server "$s" --remote-expr 'execute("set background=dark")'; done
