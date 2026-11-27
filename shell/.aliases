@@ -386,7 +386,7 @@ h() {
 
     # node invocation via nvm takes a long time if you don't specify the path explicitly
     if ! grep \.nvm <<< $PATH >/dev/null; then
-        PATH="$PATH:/Users/jharcombe/.nvm/versions/node/v20.15.1/bin" <&0 command hx "$@"
+        PATH="$PATH:/Users/jharcombe/.nvm/versions/node/v26.13.1/bin" <&0 command hx "$@"
     else
         <&0 command hx "$@"
     fi
@@ -402,12 +402,12 @@ n() {
 
     # node invocation via nvm takes a long time if you don't specify the path explicitly
     if [ -z $COC_NODE_PATH ]; then
-        COC_NODE_PATH=/Users/jharcombe/.nvm/versions/node/v25.2.1/bin/node nvim "$@"
+        COC_NODE_PATH=/Users/jharcombe/.nvm/versions/node/v26.13.1/bin/node nvim "$@"
     else
         nvim "$@"
     fi
 }
-export COC_NODE_PATH=/Users/jharcombe/.nvm/versions/node/v25.2.1/bin/node
+export COC_NODE_PATH=/Users/jharcombe/.nvm/versions/node/v26.13.1/bin/node
 
 np() {
     [ -z "$1" ] && return

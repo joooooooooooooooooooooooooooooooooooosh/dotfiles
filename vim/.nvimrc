@@ -283,6 +283,7 @@ function! TermToggle()
     if win_gotoid(g:term_win)
         let g:term_height = winheight("")
         hide
+        lua focus_non_tree()
     else
         botright new
         exec "resize " . g:term_height
@@ -548,16 +549,15 @@ endif
 " colorscheme wal
 " colorscheme sonokai
 " colorscheme everforest
-colorscheme gruvbox-material
 let g:gruvbox_material_background = 'medium' " soft, medium, hard
 let g:gruvbox_material_statusline_style = 'mix' " default, mix, original
 let g:gruvbox_material_diagnostic_line_highlight = 0 " 0, 1
 let g:gruvbox_material_diagnostic_virtual_text = 'colored' " grey, colored, highlighted
 let g:gruvbox_material_inlay_hints_background = 'dimmed' " none, dimmed
-let g:gruvbox_material_dim_inactive_windows = 1
 " colorscheme edge
 " let g:edge_style = 'default' " default, aura, neon
 set background=light
+colorscheme gruvbox-material
 let g:lightline = {'colorscheme' : 'gruvbox_material'}
 " highlight DiffAdd  guibg=#145214
 " highlight DiffText guibg=#004d66
@@ -626,6 +626,45 @@ require("nvim-tree").setup({
         preserve_window_proportions = true,
     },
 })
+
+local function win_up_skip_tree()
+    local cur = vim.api.nvim_get_current_win()
+    vim.cmd("wincmd k")
+    if vim.bo.filetype ~= "NvimTree" then return end
+    vim.api.nvim_set_current_win(cur)
+
+    local cur_row = vim.api.nvim_win_get_position(cur)[1]
+    local best, best_bottom, best_col
+    for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+        local buf = vim.api.nvim_win_get_buf(w)
+        if vim.bo[buf].filetype ~= "NvimTree" and vim.api.nvim_win_get_config(w).relative == "" then
+            local pos = vim.api.nvim_win_get_position(w)
+            local bottom = pos[1] + vim.api.nvim_win_get_height(w)
+            if bottom <= cur_row and (not best or bottom > best_bottom or (bottom == best_bottom and pos[2] < best_col)) then
+                best, best_bottom, best_col = w, bottom, pos[2]
+            end
+        end
+    end
+    if best then vim.api.nvim_set_current_win(best) end
+end
+
+function _G.focus_non_tree()
+    if vim.bo.filetype ~= "NvimTree" then return end
+    local best, best_col, best_row
+    for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+        local buf = vim.api.nvim_win_get_buf(w)
+        if vim.bo[buf].filetype ~= "NvimTree" and vim.api.nvim_win_get_config(w).relative == "" then
+            local pos = vim.api.nvim_win_get_position(w)
+            if not best or pos[2] < best_col or (pos[2] == best_col and pos[1] < best_row) then
+                best, best_col, best_row = w, pos[2], pos[1]
+            end
+        end
+    end
+    if best then vim.api.nvim_set_current_win(best) end
+end
+
+vim.keymap.set("n", "<C-w>k", win_up_skip_tree)
+vim.keymap.set("n", "<C-w><C-k>", win_up_skip_tree)
 
 require('nvim-web-devicons').setup {
  -- your personnal icons can go here (to override)
